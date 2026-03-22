@@ -146,6 +146,7 @@ class TestYourResourceService(TestCase):
         updated_promotion = response.get_json()
         self.assertEqual(updated_promotion, new_promotion)
 
+
     def test_update_promotion_error(self):
         """It should show 404 error"""
         self._create_promotions(1)

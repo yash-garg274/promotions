@@ -78,7 +78,6 @@ class Promotions(db.Model):
         Creates a Promotions to the database
         """
         logger.info("Creating %s", self.cust_promo_code)
-        self.promo_id = None
         try:
             db.session.add(self)
             db.session.commit()
@@ -87,20 +86,19 @@ class Promotions(db.Model):
             logger.error("Error creating record: %s", self)
             raise DataValidationError(e) from e
 
-    def update(self):
+    def update(self) -> None:
         """
-        Updates a Promotions to the database
+        Updates a Pet to the database
         """
         logger.info("Saving %s", self.cust_promo_code)
+        if not self.promo_id:
+            raise DataValidationError("Update called with empty ID field")
         try:
             db.session.commit()
         except Exception as e:
             db.session.rollback()
             logger.error("Error updating record: %s", self)
             raise DataValidationError(e) from e
-        if self.promo_id is None:
-            raise DataValidationError("Update called on a Promotion with no ID")
-        db.session.commit()
 
     def delete(self):
         """Removes a Promotions from the data store"""
